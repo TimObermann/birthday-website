@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ EDIT: Replace Alex with their name -->
+  <title>Happy Birthday, Alex!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      
+      <h1 class="highlight">Happy Birthday!</h1>
+    </header>
+
+    <section class="gift-section">
+      <!-- Sealed Cover -->
+      <button id="gift-cover" class="gift-cover" type="button" aria-expanded="false" aria-controls="gift-card">
+        <span class="gift-cover-title">Click hier um dein Geschenk auszupacken</span>
+      </button>
+
+      <!-- Revealed Card -->
+      <article id="gift-card" class="gift-card is-hidden" aria-live="polite">
+        <div class="domain-showcase">
+          <span class="domain-label">Deine eigene Domain!</span>
+          <div class="domain-big">paulobermann.de</div>
+        </div>
+
+        
+        <div class="personal-note">
+          <p>
+            Jetzt gehört dir dein Name offiziell auch im Internet :)
+          </p>
+          <p class="signature">—Dein Unglaublich Cooler Bruder</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+:root {
+  --bg: #f6f9fc;
+  --surface: #ffffff;
+  --surface-soft: #ecf3f8;
+  --ink: #16212c;
+  --ink-muted: #576675;
+  --accent: #1f8a65;
+  --border: rgba(22, 33, 44, 0.1);
+  --shadow-lg: 0 20px 50px rgba(22, 33, 44, 0.08);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-1 {
+  width: 420px;
+  height: 420px;
+  background: #c7e0ff;
+  top: -120px;
+  right: -100px;
+}
+
+.glow-2 {
+  width: 380px;
+  height: 380px;
+  background: #c4ebd8;
+  bottom: -120px;
+  left: -100px;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  padding: 2rem 1.4rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2.2rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.highlight {
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* Gift Cover & Card */
+.gift-cover {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 3.4rem 1.5rem;
+  background: linear-gradient(145deg, #ffffff 0%, #eef5fb 100%);
+  border: 2px dashed rgba(34, 100, 209, 0.38);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gift-cover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 24px 55px rgba(34, 100, 209, 0.14);
+}
+
+.gift-cover:active {
+  transform: translateY(0);
+}
+
+.gift-ribbon {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.gift-cover-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gift-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: cardReveal 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.is-hidden {
+  display: none;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.domain-showcase {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.domain-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.domain-big {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.personal-note p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.signature {
+  margin-top: 1rem !important;
+  font-weight: 600;
+  color: var(--ink-muted) !important;
+}
+
+@media (max-width: 600px) {
+  .gift-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-cover,
+  .gift-card {
+    transition: none;
+    animation: none;
+  }
+}
